@@ -1,0 +1,189 @@
+# =========================
+# Monitoring System - Git Ignore
+# =========================
+# AWS Monitoring Dashboard + Lotto Command Center Integration
+
+# =========================
+# Python Virtual Environments
+# =========================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+myenv/
+
+# =========================
+# Python Cache
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# =========================
+# Environment Variables & Secrets
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+monitoring.env
+*.env
+env.template
+# Allow example files
+!.env.example
+!monitoring.env.example
+
+# =========================
+# AWS Credentials & Configuration
+# =========================
+.aws/
+aws-credentials.json
+credentials.json
+config.json
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+
+# =========================
+# Logs
+# =========================
+*.log
+aws_monitor.log
+monitoring.log
+logs/
+log/
+
+# =========================
+# Database Files
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+monitoring.db
+
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.temp
+tmp/
+temp/
+*.swp
+*.swo
+*~
+
+# =========================
+# IDE & Editor Files
+# =========================
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.ipr
+*.iws
+*.sublime-project
+*.sublime-workspace
+
+# =========================
+# OS Generated Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =========================
+# Monitoring Data & Cache
+# =========================
+monitoring_data/
+cache/
+.cache/
+monitoring_cache/
+aws_cache/
+
+# =========================
+# Backup & Archive Files
+# =========================
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.backup
+*.bak
+
+# =========================
+# Test Files
+# =========================
+test_*.py
+test_*.html
+*_test.py
+tests/
+
+# =========================
+# Documentation (Keep Main)
+# =========================
+# Keep main documentation, ignore generated summaries
+*_SUMMARY.md
+*_BACKUP_SUMMARY.md
+*_IMPLEMENTATION_SUMMARY.md
+*_FIXES_SUMMARY.md
+*_ENHANCEMENTS_SUMMARY.md
+
+# =========================
+# Old Monitoring Versions
+# =========================
+aws-monitor-v2/
+old-monitoring/
+legacy-monitoring/
+
+# =========================
+# Keep Important Files
+# =========================
+# These files should be tracked
+!README.md
+!requirements.txt
+!app_local_v2.py
+!monitoring.py
+!error_tracker.py
+!templates/
+!start.sh
+!.gitignore
+
+# =========================
+# Keep Main Directories
+# =========================
+!aws-monitor/
