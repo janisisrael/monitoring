@@ -1,0 +1,31 @@
+{
+  "auto_restart_enabled": true,
+  "max_restart_attempts": 3,
+  "restart_commands": {
+    "API Gateway": {
+      "check_process": "api_gateway.py",
+      "kill_command": "pkill -f 'python.*api_gateway.py'",
+      "start_command": "cd '/run/media/swordfish/New Volume/development/thesantris/Phase1' && source venv/bin/activate && python src/api_gateway.py > /tmp/api_gateway.log 2>&1 &",
+      "working_directory": "/run/media/swordfish/New Volume/development/thesantris/Phase1"
+    },
+    "Phase1 Backend": {
+      "check_process": "main.py",
+      "kill_command": "pkill -f 'python.*src/main.py'",
+      "start_command": "cd '/run/media/swordfish/New Volume/development/thesantris/Phase1' && source venv/bin/activate && python src/main.py > /tmp/phase1.log 2>&1 &",
+      "working_directory": "/run/media/swordfish/New Volume/development/thesantris/Phase1"
+    },
+    "Phase2 Backend": {
+      "check_process": "phase2.*app.py",
+      "kill_command": "pkill -f 'python.*Phase2.*app.py'",
+      "start_command": "cd '/run/media/swordfish/New Volume/development/thesantris/Phase2' && source venv/bin/activate && python app.py > /tmp/phase2.log 2>&1 &",
+      "working_directory": "/run/media/swordfish/New Volume/development/thesantris/Phase2"
+    },
+    "Prediction Scheduler": {
+      "check_process": "prediction_scheduler.py",
+      "kill_command": "pkill -f 'python.*prediction_scheduler.py'",
+      "start_command": "cd '/run/media/swordfish/New Volume/development/thesantris/Phase2' && source venv/bin/activate && python prediction_scheduler.py > /tmp/prediction_scheduler.log 2>&1 &",
+      "working_directory": "/run/media/swordfish/New Volume/development/thesantris/Phase2"
+    }
+  },
+  "restart_attempts": {}
+}

@@ -1,0 +1,94 @@
+{
+  "services": [
+    {
+      "name": "Frontend (Vue.js)",
+      "port": 8080,
+      "host": "localhost",
+      "health_endpoint": "/",
+      "type": "web",
+      "description": "Vue.js Frontend Application"
+    },
+    {
+      "name": "API Gateway",
+      "port": 5001,
+      "host": "localhost",
+      "health_endpoint": "/health",
+      "type": "api",
+      "description": "Flask API Gateway"
+    },
+    {
+      "name": "Phase1 Backend",
+      "port": 6001,
+      "host": "localhost",
+      "health_endpoint": "/test",
+      "type": "api",
+      "description": "Phase1 Backend Service"
+    },
+    {
+      "name": "Phase2 Backend",
+      "port": 6002,
+      "host": "localhost",
+      "health_endpoint": "/health",
+      "type": "api",
+      "description": "Phase2 Backend Service"
+    },
+    {
+      "name": "Prediction Scheduler",
+      "port": 7000,
+      "host": "localhost",
+      "health_endpoint": null,
+      "type": "api",
+      "description": "AI Prediction Scheduler Service"
+    },
+    {
+      "name": "Email Service",
+      "port": 7001,
+      "host": "localhost",
+      "health_endpoint": null,
+      "type": "api",
+      "description": "Email Notification Service (Phase2)"
+    },
+    {
+      "name": "Notification Service",
+      "port": 7002,
+      "host": "localhost",
+      "health_endpoint": null,
+      "type": "api",
+      "description": "Push Notification Service"
+    },
+    {
+      "name": "Monitoring Dashboard",
+      "port": 7003,
+      "host": "localhost",
+      "health_endpoint": "/api/health",
+      "type": "api",
+      "description": "This Monitoring Service"
+    },
+    {
+      "name": "Port Watcher",
+      "port": 7004,
+      "host": "localhost",
+      "health_endpoint": null,
+      "type": "api",
+      "description": "Port Monitoring Service"
+    },
+    {
+      "name": "MySQL Database",
+      "port": 3306,
+      "host": "localhost",
+      "health_endpoint": null,
+      "type": "database",
+      "description": "MySQL Database Server"
+    },
+    {
+      "name": "Redis Cache",
+      "port": 6379,
+      "host": "localhost",
+      "health_endpoint": null,
+      "type": "cache",
+      "description": "Redis Cache Server"
+    }
+  ],
+  "monitoring_interval": 40,
+  "log_directory": "../monitoring_logs/phase1/servers"
+}

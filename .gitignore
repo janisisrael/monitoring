@@ -1,0 +1,53 @@
+# SSH Keys - Never commit!
+**/ssh_keys/
+**/*.pem
+**/*.ppk
+**/id_*
+**/*.pub
+
+# Backup files
+**/*_backup.*
+**/*_broken.*
+**/app_backup.py
+**/app_local_services_broken.py
+
+# Test files
+**/test_*.sh
+**/api_fixes.py
+**/simple_*.py
+
+# Logs
+**/*.log
+**/logs/
+**/monitoring_logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+*.env
+!*.env.example
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+nohup.out

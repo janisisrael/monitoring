@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prometheus</title>
+    
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Neumorphic Header -->
+        <div class="header">
+            <h1>Prometheus (THESANTRIS Monitoring Dashboard)</h1>
+            <div class="header-controls">
+                <button class="btn btn-start" id="startBtn">▶ Start Monitor</button>
+                <button class="btn btn-stop" id="stopBtn">⏹ Stop Monitor</button>
+                <button class="btn btn-refresh" id="refreshBtn"> Refresh</button>
+                <div class="status-indicator" id="monitorStatus">
+                    <div class="pulse"></div>
+                    <span>Initializing...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neumorphic Configuration Panel -->
+        <div class="config-panel">
+            <h3 class="section-title"> Configuration</h3>
+            <div class="config-item">
+                <label>Auto-Restart Services:</label>
+                <div class="toggle" id="autoRestartToggle"></div>
+                <span id="autoRestartStatus">Loading...</span>
+            </div>
+            <div class="config-item">
+                <label>Max Restart Attempts:</label>
+                <input type="number" id="maxRestartAttempts" min="1" max="10" value="3" style="width: 100px;">
+            </div>
+        
+        <!-- Restart Alerts Panel -->
+        <div class="config-panel" id="restartAlertsPanel" style="display: none;">
+            <h3 class="section-title">⚠️ Auto-Restart Activity</h3>
+            <div id="restartAlertsContainer">
+                <!-- Alerts will be populated here -->
+            </div>
+        </div>
+        </div>
+
+        <!-- Neumorphic Services Grid -->
+        <div class="dashboard-grid" id="servicesGrid">
+            <div class="loading">Loading services...</div>
+        </div>
+
+        <!-- Neumorphic Logs Section -->
+        <div class="logs-section">
+            <div class="logs-header">
+                <h3 class="logs-title">📋 Phase1 Application Logs</h3>
+                <div class="logs-controls">
+                    <button class="logs-toggle" id="logsToggle"> Show Logs</button>
+                </div>
+            </div>
+            
+            <div class="logs-stats" id="logsStats" style="display: none;">
+                <div class="log-stat">
+                    <div class="log-stat-value" id="totalLogs">0</div>
+                    <div class="log-stat-label">Total Logs</div>
+                </div>
+                <div class="log-stat error">
+                    <div class="log-stat-value" id="errorLogs">0</div>
+                    <div class="log-stat-label">Errors</div>
+                </div>
+                <div class="log-stat warning">
+                    <div class="log-stat-value" id="warningLogs">0</div>
+                    <div class="log-stat-label">Warnings</div>
+                </div>
+                <div class="log-stat info">
+                    <div class="log-stat-value" id="infoLogs">0</div>
+                    <div class="log-stat-label">Info</div>
+                </div>
+            </div>
+            
+            <div class="logs-filters" id="logsFilters" style="display: none;">
+                <select class="logs-filter" id="logLevelFilter">
+                    <option value="">All Levels</option>
+                    <option value="ERROR">Error</option>
+                    <option value="WARNING">Warning</option>
+                    <option value="INFO">Info</option>
+                    <option value="SUCCESS">Success</option>
+                </select>
+                
+                <select class="logs-filter" id="logServiceFilter">
+                    <option value="">All Categories</option>
+                    <option value="tickets_draws">Tickets & Draws</option>
+                    <option value="email">Email</option>
+                    <option value="subscription">Subscription</option>
+                    <option value="backend">Backend</option>
+                    <option value="servers">Servers</option>
+                    <option value="monitor">Monitor</option>
+                </select>
+                
+                <select class="logs-filter" id="logLimitFilter">
+                    <option value="50">Last 50</option>
+                    <option value="100">Last 100</option>
+                    <option value="200">Last 200</option>
+                    <option value="500">Last 500</option>
+                </select>
+            </div>
+            
+            <div class="logs-container" id="logsContainer" style="display: none;">
+                <div class="logs-loading">Loading logs...</div>
+            </div>
+        </div>
+
+        <!-- Neumorphic Error Chart -->
+        <div class="chart-container">
+            <h3 class="section-title"> Error Trends</h3>
+            <canvas id="errorChart"></canvas>
+        </div>
+
+        <!-- Neumorphic Errors Section -->
+        <div class="errors-section">
+            <h3 class="section-title"> Recent Errors & Alerts</h3>
+            
+            <div class="error-filters">
+                <select class="filter-select" id="severityFilter">
+                    <option value="">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="error">Error</option>
+                    <option value="warning">Warning</option>
+                    <option value="info">Info</option>
+                </select>
+                
+                <select class="filter-select" id="serviceFilter">
+                    <option value="">All Categories</option>
+                    <option value="tickets_draws">Tickets & Draws</option>
+                    <option value="email">Email</option>
+                    <option value="subscription">Subscription</option>
+                    <option value="backend">Backend</option>
+                    <option value="servers">Servers</option>
+                    <option value="monitor">Monitor</option>
+                </select>
+                
+                <select class="filter-select" id="limitFilter">
+                    <option value="50">Last 50</option>
+                    <option value="100">Last 100</option>
+                    <option value="200">Last 200</option>
+                    <option value="500">Last 500</option>
+                </select>
+            </div>
+            
+            <div class="errors-container" id="errorsContainer">
+                <div class="loading">Loading errors...</div>
+            </div>
+        </div>
+
+        <!-- Neumorphic Production Backend Monitoring Section -->
+        <!-- <div class="lotto-monitoring-section">
+            <h3 class="section-title">🚨 Production Backend Monitoring</h3>
+            
+            <div class="lotto-stats-grid">
+                <div class="lotto-stat-card">
+                    <div class="lotto-stat-header">
+                        <h4>Backend Errors</h4>
+                        <div class="lotto-stat-status" id="backendErrorStatus">Loading...</div>
+                    </div>
+                    <div class="lotto-stat-metrics">
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendErrorCount">-</div>
+                            <div class="lotto-metric-label">Total Errors</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendCriticalErrors">-</div>
+                            <div class="lotto-metric-label">Critical</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendRecentErrors">-</div>
+                            <div class="lotto-metric-label">Last 24h</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendLastError">-</div>
+                            <div class="lotto-metric-label">Last Error</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lotto-stat-card">
+                    <div class="lotto-stat-header">
+                        <h4>Backend Logs</h4>
+                        <div class="lotto-stat-status" id="backendLogStatus">Loading...</div>
+                    </div>
+                    <div class="lotto-stat-metrics">
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendTotalLogs">-</div>
+                            <div class="lotto-metric-label">Total Logs</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendErrorLogs">-</div>
+                            <div class="lotto-metric-label">Error Logs</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendWarningLogs">-</div>
+                            <div class="lotto-metric-label">Warnings</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="backendLastLog">-</div>
+                            <div class="lotto-metric-label">Last Log</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lotto-recent-activity">
+                <h4>Recent Backend Errors</h4>
+                <div class="lotto-activity-container" id="backendErrorContainer">
+                    <div class="loading">Loading backend errors...</div>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Neumorphic Lotto Command Center Monitoring Section -->
+        <!-- <div class="lotto-monitoring-section">
+            <h3 class="section-title">🎰 Lotto Command Center Monitoring</h3>
+            
+            <div class="lotto-stats-grid">
+                <div class="lotto-stat-card">
+                    <div class="lotto-stat-header">
+                        <h4>WCLC Data Fetching</h4>
+                        <div class="lotto-stat-status" id="wclcStatus">Loading...</div>
+                    </div>
+                    <div class="lotto-stat-metrics">
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="wclcSuccessRate">-</div>
+                            <div class="lotto-metric-label">Success Rate</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="wclcAvgTime">-</div>
+                            <div class="lotto-metric-label">Avg Time (ms)</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="wclcTotalFetches">-</div>
+                            <div class="lotto-metric-label">Total Fetches</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="wclcLastFetch">-</div>
+                            <div class="lotto-metric-label">Last Fetch</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lotto-stat-card">
+                    <div class="lotto-stat-header">
+                        <h4>Ticket Scanning</h4>
+                        <div class="lotto-stat-status" id="ticketScanStatus">Loading...</div>
+                    </div>
+                    <div class="lotto-stat-metrics">
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="ticketScanSuccessRate">-</div>
+                            <div class="lotto-metric-label">Success Rate</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="ticketScanTotalScans">-</div>
+                            <div class="lotto-metric-label">Total Scans</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="ticketScanFailures">-</div>
+                            <div class="lotto-metric-label">Failures</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="ticketScanLastScan">-</div>
+                            <div class="lotto-metric-label">Last Scan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lotto-stat-card">
+                    <div class="lotto-stat-header">
+                        <h4>Database Triggers</h4>
+                        <div class="lotto-stat-status" id="triggerStatus">Loading...</div>
+                    </div>
+                    <div class="lotto-stat-metrics">
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="triggerTotalEvents">-</div>
+                            <div class="lotto-metric-label">Total Events</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="triggerRecentEvents">-</div>
+                            <div class="lotto-metric-label">Recent (24h)</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="triggerLastEvent">-</div>
+                            <div class="lotto-metric-label">Last Event</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="triggerStatusText">-</div>
+                            <div class="lotto-metric-label">Status</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lotto-stat-card">
+                    <div class="lotto-stat-header">
+                        <h4>Processing Queue</h4>
+                        <div class="lotto-stat-status" id="queueStatus">Loading...</div>
+                    </div>
+                    <div class="lotto-stat-metrics">
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="queuePending">-</div>
+                            <div class="lotto-metric-label">Pending</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="queueProcessing">-</div>
+                            <div class="lotto-metric-label">Processing</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="queueCompleted">-</div>
+                            <div class="lotto-metric-label">Completed</div>
+                        </div>
+                        <div class="lotto-metric">
+                            <div class="lotto-metric-value" id="queueErrors">-</div>
+                            <div class="lotto-metric-label">Errors</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lotto-recent-activity">
+                <h4>Recent Activity</h4>
+                <div class="lotto-activity-container" id="lottoActivityContainer">
+                    <div class="loading">Loading activity...</div>
+                </div>
+            </div>
+        </div> -->
+    </div>
+
+    
+    
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/static/js/main.js?v=1273994731"></script>
+</body>
+</html>
