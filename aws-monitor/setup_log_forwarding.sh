@@ -68,3 +68,4 @@ echo ""
 echo "4. View forwarded logs:"
 echo "   curl http://localhost:5001/api/aws/logs/forwarded"
 echo "   curl http://localhost:5002/api/ssh/logs/production"
+
