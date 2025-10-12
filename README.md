@@ -1,209 +1,82 @@
-# Lotto Command Center - Monitoring Stack
+# Monitoring System - Lotto Command Center (The Santris)
 
-This directory contains the Prometheus + Grafana monitoring stack for the Lotto Command Center.
+**System:** AWS Monitor v2 - Local & Production Monitoring Dashboard  
+**Port:** 7003 (Monitoring Dashboard)  
+**Last Updated:** October 12, 2025
 
-## 🚀 Quick Start
+---
 
-### Prerequisites
-- Docker and Docker Compose installed
-- Docker daemon running
-- Ports 3000, 8081, 9090, 9100 available
+## Overview
 
-### Start Monitoring
-```bash
-./start_monitoring.sh
-```
+The monitoring system provides real-time service health monitoring, automatic restart capabilities, and centralized logging for all Lotto Command Center services.
 
-### Stop Monitoring
-```bash
-./stop_monitoring.sh
-```
+---
 
-## 📊 Services
+## Port Allocation
 
-| Service | Port | URL | Description |
-|---------|------|-----|-------------|
-| **Prometheus** | 9090 | http://localhost:9090 | Metrics collection and storage |
-| **Grafana** | 3001 | http://localhost:3001 | Visualization and dashboards |
-| **Node Exporter** | 9100 | http://localhost:9100 | System metrics |
-| **cAdvisor** | 8081 | http://localhost:8081 | Container metrics |
+### Application Services
+- **8080** - Frontend (Vue.js)
+- **5001** - API Gateway
+- **6001** - Phase1 Backend
+- **6002** - Phase2 Backend
 
-## 🔑 Grafana Access
+### Microservices (7000 series)
+- **7000** - Prediction Scheduler
+- **7001** - Email Service
+- **7002** - Notification Service
+- **7003** - **Monitoring Dashboard** (this service)
+- **7004** - Port Watcher
 
-- **URL**: http://localhost:3001
-- **Username**: `admin`
-- **Password**: `lotto123`
+### Databases
+- **3306** - MySQL Database
+- **6379** - Redis Cache
 
-## 📈 Dashboards
+---
 
-### 1. Lotto System Overview
-- **URL**: http://localhost:3001/d/lotto-system-overview
-- **Features**:
-  - CPU Usage
-  - Memory Usage
-  - Disk Usage
-  - Service Status
-  - HTTP Request Rate
+## Quick Start
 
-### 2. Lotto Business Metrics
-- **URL**: http://localhost:3001/d/lotto-business-metrics
-- **Features**:
-  - API Request Rate
-  - API Response Time
-  - Active Users
-  - Subscription Status
-  - Database Query Rate
+### Local Development
+\`\`\`bash
+cd monitoring/aws-monitor
+python3 app_local_services.py
+\`\`\`
+Access: http://localhost:7003
 
-## 🔧 Configuration
+### Production Deployment
+\`\`\`bash
+ssh -i ~/.ssh/id_ed25524 ubuntu@thesantris.com
+cd /home/ubuntu/monitoring/aws-monitor
+screen -dmS monitoring bash -c 'python3 app_local_services.py'
+\`\`\`
+Access: https://thesantris.com:7003
 
-### Prometheus Configuration
-- **File**: `prometheus/prometheus.yml`
-- **Scrape Targets**:
-  - Phase 1 Backend (port 6001)
-  - API Gateway (port 5001)
-  - Frontend (port 8080)
-  - System metrics (Node Exporter)
-  - Container metrics (cAdvisor)
+---
 
-### Alert Rules
-- **File**: `prometheus/rules/lotto_alerts.yml`
-- **Alerts**:
-  - High CPU Usage (>80%)
-  - High Memory Usage (>85%)
-  - Low Disk Space (<10%)
-  - Service Down
-  - High Error Rate (>10%)
-  - High Response Time (>2s)
+## Features
 
-### Grafana Configuration
-- **Datasources**: `grafana/provisioning/datasources/`
-- **Dashboards**: `grafana/provisioning/dashboards/`
-- **Dashboard Files**: `grafana/dashboards/`
+1. **Real-Time Monitoring** - 11 services, 40-second intervals
+2. **Web Dashboard** - Material Icons, mobile responsive
+3. **Auto-Restart** - Configurable service restart on failure
+4. **Centralized Logging** - JSON logs in monitoring_logs/
 
-## 🐳 Docker Commands
+---
 
-### Start Services
-```bash
-cd monitoring
-docker-compose up -d
-```
+## Configuration Files
 
-### Stop Services
-```bash
-cd monitoring
-docker-compose down
-```
+- \`services_config.json\` - Service definitions
+- \`restart_config.json\` - Auto-restart settings
 
-### View Logs
-```bash
-cd monitoring
-docker-compose logs -f
-```
+---
 
-### Restart Services
-```bash
-cd monitoring
-docker-compose restart
-```
+## Migration Notes
 
-### Remove Everything
-```bash
-cd monitoring
-docker-compose down -v
-docker system prune -f
-```
+**Previous:** Prometheus + Grafana  
+**Current:** AWS Monitor v2  
+**Date:** October 12, 2025
 
-## 📝 Monitoring Integration
+**Removed:** Prometheus/Grafana/Docker infrastructure  
+**Reason:** Simpler deployment, no Docker dependencies
 
-### Adding Metrics to Your Services
+---
 
-1. **Install Prometheus Client**:
-```bash
-pip install prometheus-client
-```
-
-2. **Add Metrics Endpoint**:
-```python
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
-
-# Define metrics
-REQUEST_COUNT = Counter('lotto_http_requests_total', 'Total HTTP requests', ['method', 'endpoint', 'status'])
-REQUEST_DURATION = Histogram('lotto_http_request_duration_seconds', 'HTTP request duration')
-
-# Add metrics endpoint
-@app.route('/metrics')
-def metrics():
-    return generate_latest(), 200, {'Content-Type': CONTENT_TYPE_LATEST}
-```
-
-3. **Instrument Your Code**:
-```python
-# Count requests
-REQUEST_COUNT.labels(method=request.method, endpoint=request.path, status=response.status_code).inc()
-
-# Measure duration
-with REQUEST_DURATION.time():
-    # Your code here
-    pass
-```
-
-## 🔍 Troubleshooting
-
-### Services Not Starting
-1. Check Docker daemon is running
-2. Check ports are available
-3. Check Docker Compose file syntax
-
-### No Metrics Data
-1. Verify services are running
-2. Check Prometheus targets: http://localhost:9090/targets
-3. Verify metrics endpoints are accessible
-
-### Grafana Login Issues
-1. Default credentials: admin/lotto123
-2. Check Grafana logs: `docker-compose logs grafana`
-
-### Network Issues
-1. Services use `host.docker.internal` to access host services
-2. Verify host services are accessible from containers
-3. Check firewall settings
-
-## 📚 Useful URLs
-
-- **Prometheus Targets**: http://localhost:9090/targets
-- **Prometheus Alerts**: http://localhost:9090/alerts
-- **Grafana Home**: http://localhost:3000
-- **Node Exporter**: http://localhost:9100/metrics
-- **cAdvisor**: http://localhost:8081
-
-## 🚨 Alerts
-
-The monitoring stack includes pre-configured alerts for:
-- System resource usage
-- Service availability
-- Error rates
-- Response times
-- Database connectivity
-
-Alerts are configured in `prometheus/rules/lotto_alerts.yml`.
-
-## 📊 Data Retention
-
-- **Prometheus**: 200 hours (8+ days)
-- **Grafana**: Persistent storage
-- **Logs**: Container logs only
-
-## 🔄 Updates
-
-To update the monitoring stack:
-1. Stop services: `./stop_monitoring.sh`
-2. Update configuration files
-3. Start services: `./start_monitoring.sh`
-
-## 📞 Support
-
-For issues with the monitoring stack:
-1. Check logs: `docker-compose logs -f`
-2. Verify service status: `docker-compose ps`
-3. Check Prometheus targets: http://localhost:9090/targets
-4. Verify Grafana datasources: http://localhost:3000/datasources
+**Maintained By:** Agimat v1.5 - Swordfish Project
